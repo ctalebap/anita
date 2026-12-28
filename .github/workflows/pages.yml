@@ -1,0 +1,47 @@
+# Publishes the website (site/ + the latest released extension files) to GitHub Pages.
+# Runs when site/ changes on main and after each release.
+# Needs Settings → Pages → Source: GitHub Actions, and at least one release.
+name: pages
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', 'src/icons/**', 'scripts/build-site.js', '.github/workflows/pages.yml']
+  workflow_run:
+    workflows: [release]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+
+jobs:
+  pages:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - id: config
+        uses: actions/configure-pages@v5
+      - run: node scripts/build-site.js "$BASE_URL"
+        env:
+          BASE_URL: ${{ steps.config.outputs.base_url }}
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/site
+          include-hidden-files: true
+      - id: deploy
+        uses: actions/deploy-pages@v4

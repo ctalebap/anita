@@ -1,0 +1,25 @@
+{
+  "name": "anita",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Browser extension: changes in the NIT school diary (homework and marks)",
+  "type": "module",
+  "scripts": {
+    "site": "node scripts/build-site.js",
+    "site:images": "node scripts/make-site-images.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "build": "node scripts/build.js",
+    "e2e": "node e2e/run.js",
+    "e2e:firefox": "node e2e/firefox.js",
+    "live": "node e2e/live.js",
+    "live:firefox": "set LIVE=1&& node e2e/firefox.js",
+    "lint:firefox": "node scripts/build.js firefox && web-ext lint --self-hosted -s dist/firefox",
+    "sign:firefox": "node scripts/sign-firefox.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.0",
+    "selenium-webdriver": "^4.51.0",
+    "web-ext": "^10.10.0"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anita: що нового в щоденнику НІТ</title>
+  <meta name="description" content="Розширення для Chrome і Firefox, яке показує батькам зміни в щоденнику НІТ: нові й виправлені оцінки та домашні завдання.">
+  <link rel="canonical" href="{{base}}/">
+  <link rel="alternate" hreflang="uk" href="{{base}}/">
+  <link rel="alternate" hreflang="en" href="{{base}}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{base}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:url" content="{{base}}/">
+  <meta property="og:title" content="Anita: що нового в щоденнику НІТ">
+  <meta property="og:description" content="Нові й виправлені оцінки та домашні завдання в одній стрічці.">
+  <meta property="og:image" content="{{base}}/img/card-uk.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/icon-32.png">
+  <link rel="apple-touch-icon" href="img/icon-128.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero band">
+  <div class="in">
+    <nav class="bar" aria-label="Головна навігація">
+      <a class="name" href="./">Anita</a>
+      <a class="sec" href="#changes">Що показує</a>
+      <a class="sec" href="#install">Встановлення</a>
+      <a class="sec" href="#privacy">Приватність</a>
+      <a href="en/" lang="en" hreflang="en">English</a>
+    </nav>
+    <div class="stage">
+      <div>
+        <h1>Що нового в щоденнику НІТ</h1>
+        <p class="lead">Anita перевіряє шкільний щоденник дитини й показує лише зміни: нові та виправлені оцінки, нові та змінені домашні завдання.</p>
+        <div class="get">
+          <a class="btn main" href="#firefox">Встановити у Firefox</a>
+          <a class="btn" href="#chrome">Встановити в Chrome</a>
+        </div>
+        <p class="small">Безкоштовно. Версія {{version}}, для компʼютера.</p>
+      </div>
+      <div class="pic">
+        <picture>
+          <source srcset="img/popup-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="shot" src="img/popup-light.png" width="840" height="1120" alt="Вікно Anita: стрічка змін за днями з новою оцінкою з математики, зміненим домашнім з української та виправленою оцінкою з інформатики">
+        </picture>
+        <img class="anita" src="img/anita.webp" width="880" height="880" alt="">
+        <p class="small">Дані на зображенні вигадані.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="changes">
+    <div class="in two">
+      <div>
+        <h2>Видно, що саме змінилося</h2>
+        <p>Учителі часто ставлять оцінки із запізненням і правлять завдання. Anita памʼятає, що було раніше, тож не доведеться гортати тижні й шукати самостійно.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="mark g" aria-hidden="true">11</span><div><h3>Нова оцінка</h3><p>Навіть якщо її поставили за урок двотижневої давнини.</p></div></li>
+        <li><span class="mark a" aria-hidden="true">8</span><div><h3>Оцінку змінено або видалено</h3><p>Видно і стару оцінку, і нову.</p></div></li>
+        <li><span class="mark n" aria-hidden="true">✎</span><div><h3>Нове або змінене домашнє</h3><p>Старий текст закреслено, поруч новий.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band cream">
+    <div class="in two">
+      <h2>Відкрили, глянули, закрили</h2>
+      <dl>
+        <div><dt>Число на значку</dt><dd>Показує, скільки змін ви ще не бачили. Кожну можна позначити прочитаною або повернути в непрочитані.</dd></div>
+        <div><dt>Одразу до потрібного уроку</dt><dd>Натисніть на запис, і щоденник НІТ відкриється на потрібному тижні, а урок буде підсвічено.</dd></div>
+        <div><dt>Фільтри та вибір</dt><dd>Окремо оцінки, окремо домашні, окремо непрочитані. Важливе можна позначити галочкою.</dd></div>
+        <div><dt>Кілька дітей</dt><dd>Зміни всіх дітей в одній стрічці, з іменем біля кожного запису.</dd></div>
+        <div><dt>Скільки тижнів перевіряти</dt><dd>Звичайно це три минулі тижні, поточний і наступний. У налаштуваннях можна вибрати від 1 до 12 тижнів назад і до 4 уперед.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2>Два способи підключитися</h2>
+      <div class="cols">
+        <div>
+          <h3>Увійти в Anita (радимо)</h3>
+          <p>Один раз введіть у вікні Anita логін і пароль від НІТ. Щоденник перевірятиметься кожні 30 хвилин, поки браузер працює, навіть якщо сайт НІТ закритий.</p>
+        </div>
+        <div>
+          <h3>Без пароля</h3>
+          <p>Просто заходьте на <a href="https://app.nit.school" rel="noopener">app.nit.school</a>, як завжди. Anita оновлюватиметься, поки ви там, а потім чекатиме на наступний візит.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install" style="padding-top:0">
+    <div class="in">
+      <h2>Встановлення</h2>
+      <div class="cols">
+        <div id="firefox">
+          <h3>Firefox 142 або новіший</h3>
+          <ol>
+            <li>Завантажте файл кнопкою нижче. Якщо Firefox запитає, дозвольте встановлення з цього сайту.</li>
+            <li>Натисніть «Додати». Firefox попередить, що розширення передає дані для входу та особисті дані: вони йдуть лише на сервери НІТ.</li>
+            <li>Відкрийте Anita з меню розширень на панелі інструментів.</li>
+          </ol>
+          <a class="btn main" href="download/anita-firefox-{{version}}.xpi">Завантажити для Firefox</a>
+          <p class="small">Файл підписано Mozilla. Якщо він просто зберігся на диск, перетягніть його у вікно Firefox.</p>
+        </div>
+        <div id="chrome">
+          <h3>Chrome</h3>
+          <ol>
+            <li>Завантажте архів і розпакуйте його в папку, яку не видалятимете.</li>
+            <li>Відкрийте <code>chrome://extensions</code> і ввімкніть «Режим розробника».</li>
+            <li>Натисніть «Завантажити розпаковане» та виберіть цю папку.</li>
+          </ol>
+          <a class="btn main" href="download/anita-chrome-{{version}}.zip">Завантажити для Chrome</a>
+          <p class="small">Anita ще немає в Chrome Web Store, тому потрібен режим розробника.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="privacy">
+    <div class="in two">
+      <div>
+        <h2>Дані дитини лишаються у вас</h2>
+        <p>Anita працює у вашому браузері та звертається по дані лише до серверів НІТ.</p>
+      </div>
+      <dl>
+        <div><dt>Пароль не зберігається</dt><dd>Він один раз іде на <code>is.nit.school</code>, сервер входу НІТ. Далі Anita користується власною сесією, як ще один пристрій. Якщо ви обрали спосіб без пароля, Anita бере з відкритої вкладки НІТ тимчасовий ключ доступу, що діє близько 15 хвилин.</dd></div>
+        <div><dt>Без стороннього сервера</dt><dd>Оцінки, завдання та сесія зберігаються у вашому браузері. Розробнику нічого не надсилається.</dd></div>
+        <div><dt>Дані можна видалити</dt><dd>У браузері вони лежать без шифрування, тож їх може побачити той, хто користується вашим профілем на компʼютері. Кнопка «Видалити всі дані Anita» є в налаштуваннях; видалення розширення теж їх стирає.</dd></div>
+        <div><dt>Без аналітики й реклами</dt><dd>Їх немає ні в розширенні, ні на цьому сайті. Сайт розміщено на GitHub Pages, тому GitHub бачить IP-адреси відвідувачів. Firefox також заходить сюди перевірити, чи є нова версія.</dd></div>
+        <div><dt>Лише читання</dt><dd>Anita нічого не змінює в щоденнику.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in two">
+      <h2>Запитання</h2>
+      <dl>
+        <div><dt>Чи це офіційне розширення НІТ?</dt><dd>Ні. Anita є незалежною розробкою, не повʼязаною з НІТ. Якщо НІТ змінить свій сайт, Anita може тимчасово перестати працювати.</dd></div>
+        <div id="update"><dt>Як оновити Anita?</dt><dd>У Firefox вона оновлюється сама. У Chrome потрібно оновлювати вручну: завантажте новий архів із цієї сторінки, замініть файли в тій самій папці та натисніть «Оновити» на сторінці розширень. Стрічка й вхід збережуться.</dd></div>
+        <div><dt>Чому після встановлення мало записів?</dt><dd>Спочатку Anita показує зміни лише за останні 7 днів, а далі додає нові.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <p>Anita {{version}}. Незалежне розширення, не повʼязане з НІТ.</p>
+    <a href="en/" lang="en" hreflang="en">Read in English</a>
+  </div>
+</footer>
+</body>
+</html>

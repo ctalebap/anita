@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anita: what’s new in the NIT school diary</title>
+  <meta name="description" content="A Chrome and Firefox extension that shows parents what changed in the NIT school diary: new and corrected marks and homework.">
+  <link rel="canonical" href="{{base}}/en/">
+  <link rel="alternate" hreflang="uk" href="{{base}}/">
+  <link rel="alternate" hreflang="en" href="{{base}}/en/">
+  <link rel="alternate" hreflang="x-default" href="{{base}}/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{base}}/en/">
+  <meta property="og:title" content="Anita: what’s new in the NIT school diary">
+  <meta property="og:description" content="New and corrected marks and homework in one feed.">
+  <meta property="og:image" content="{{base}}/img/card-en.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/icon-32.png">
+  <link rel="apple-touch-icon" href="../img/icon-128.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="hero band">
+  <div class="in">
+    <nav class="bar" aria-label="Main navigation">
+      <a class="name" href="./">Anita</a>
+      <a class="sec" href="#changes">What it shows</a>
+      <a class="sec" href="#install">Install</a>
+      <a class="sec" href="#privacy">Privacy</a>
+      <a href="../" lang="uk" hreflang="uk">Українська</a>
+    </nav>
+    <div class="stage">
+      <div>
+        <h1>What’s new in the NIT school diary</h1>
+        <p class="lead">Anita checks your child’s diary on NIT, a Ukrainian school platform, and shows only what changed: new and corrected marks, new and edited homework.</p>
+        <div class="get">
+          <a class="btn main" href="#firefox">Install in Firefox</a>
+          <a class="btn" href="#chrome">Install in Chrome</a>
+        </div>
+        <p class="small">Free. Version {{version}}, for desktop. The extension itself is in Ukrainian.</p>
+      </div>
+      <div class="pic">
+        <picture>
+          <source srcset="../img/popup-dark.png" media="(prefers-color-scheme: dark)">
+          <img class="shot" src="../img/popup-light.png" width="840" height="1120" alt="The Anita window in Ukrainian: a feed of changes by day, with a new maths mark, edited Ukrainian homework and a corrected computer science mark">
+        </picture>
+        <img class="anita" src="../img/anita.webp" width="880" height="880" alt="">
+        <p class="small">The data in the picture is made up.</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="changes">
+    <div class="in two">
+      <div>
+        <h2>See exactly what changed</h2>
+        <p>Teachers often add marks late and edit homework. Anita remembers what was there before, so you don’t have to page through weeks looking for the difference.</p>
+      </div>
+      <ul class="rows">
+        <li><span class="mark g" aria-hidden="true">11</span><div><h3>New mark</h3><p>Even when it was given for a lesson two weeks ago.</p></div></li>
+        <li><span class="mark a" aria-hidden="true">8</span><div><h3>Mark changed or removed</h3><p>You see both the old mark and the new one.</p></div></li>
+        <li><span class="mark n" aria-hidden="true">✎</span><div><h3>New or edited homework</h3><p>The old text is crossed out, with the new text next to it.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band cream">
+    <div class="in two">
+      <h2>Open it, take a look, close it</h2>
+      <dl>
+        <div><dt>A number on the icon</dt><dd>It shows how many changes you haven’t seen yet. You can mark each one as read, or as unread again.</dd></div>
+        <div><dt>Straight to the lesson</dt><dd>Click an item and the NIT diary opens at the right week with the lesson highlighted.</dd></div>
+        <div><dt>Filters and selection</dt><dd>View only marks, only homework or only unread items. Tick the ones that matter to you.</dd></div>
+        <div><dt>Several children</dt><dd>Changes for all your children appear in one feed, with a name next to each item.</dd></div>
+        <div><dt>How many weeks to check</dt><dd>Normally the last three weeks, this week and the next one. In the settings you can choose 1 to 12 weeks back and up to 4 ahead.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in">
+      <h2>Two ways to connect</h2>
+      <div class="cols">
+        <div>
+          <h3>Sign in to Anita (recommended)</h3>
+          <p>Enter your NIT login and password in the Anita window once. The diary is then checked every 30 minutes while your browser is running, even when the NIT site is closed.</p>
+        </div>
+        <div>
+          <h3>No password</h3>
+          <p>Just visit <a href="https://app.nit.school" rel="noopener">app.nit.school</a> as usual. Anita updates while you are there, then waits for your next visit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="install" style="padding-top:0">
+    <div class="in">
+      <h2>Install</h2>
+      <div class="cols">
+        <div id="firefox">
+          <h3>Firefox 142 or newer</h3>
+          <ol>
+            <li>Download the file with the button below. If Firefox asks, allow this site to install it.</li>
+            <li>Click Add. Firefox will warn that the extension sends sign-in and personal data: it goes only to NIT’s servers.</li>
+            <li>Open Anita from the extensions menu in the toolbar.</li>
+          </ol>
+          <a class="btn main" href="../download/anita-firefox-{{version}}.xpi">Download for Firefox</a>
+          <p class="small">The file is signed by Mozilla. If it was just saved to disk, drag it into a Firefox window.</p>
+        </div>
+        <div id="chrome">
+          <h3>Chrome</h3>
+          <ol>
+            <li>Download the archive and unzip it into a folder you will keep.</li>
+            <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+            <li>Click Load unpacked and choose that folder.</li>
+          </ol>
+          <a class="btn main" href="../download/anita-chrome-{{version}}.zip">Download for Chrome</a>
+          <p class="small">Anita is not in the Chrome Web Store yet, which is why it needs Developer mode.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band cream" id="privacy">
+    <div class="in two">
+      <div>
+        <h2>Your child’s data stays with you</h2>
+        <p>Anita runs in your browser and gets its data only from NIT’s servers.</p>
+      </div>
+      <dl>
+        <div><dt>Your password is not stored</dt><dd>It is sent once to <code>is.nit.school</code>, NIT’s sign-in server. After that Anita uses its own session, like one more device. If you choose the no-password way, Anita takes a temporary access key, valid for about 15 minutes, from your open NIT tab.</dd></div>
+        <div><dt>No third-party server</dt><dd>Marks, homework and the session are kept in your browser. Nothing is sent to the developer.</dd></div>
+        <div><dt>You can delete the data</dt><dd>It is stored unencrypted in the browser, so anyone who uses your profile on the computer could see it. The settings have a button that deletes all of Anita’s data; removing the extension erases it too.</dd></div>
+        <div><dt>No analytics or ads</dt><dd>There are none in the extension or on this site. The site is hosted on GitHub Pages, so GitHub sees visitors’ IP addresses. Firefox also comes here to check for a new version.</dd></div>
+        <div><dt>Read only</dt><dd>Anita never changes anything in the diary.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="in two">
+      <h2>Questions</h2>
+      <dl>
+        <div><dt>Is this an official NIT extension?</dt><dd>No. Anita is an independent project, not affiliated with NIT. If NIT changes its site, Anita may stop working for a while.</dd></div>
+        <div id="update"><dt>How do I update Anita?</dt><dd>In Firefox it updates itself. In Chrome you update by hand: download the new archive from this page, replace the files in the same folder and click Update on the extensions page. Your feed and sign-in are kept.</dd></div>
+        <div><dt>Why are there so few items at first?</dt><dd>Anita starts with changes from the last 7 days and adds new ones from then on.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="in">
+    <p>Anita {{version}}. An independent extension, not affiliated with NIT.</p>
+    <a href="../" lang="uk" hreflang="uk">Читати українською</a>
+  </div>
+</footer>
+</body>
+</html>

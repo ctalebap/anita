@@ -1,0 +1,60 @@
+# Push a tag "v<version>" (matching src/manifest.json) to publish a release:
+# unit tests → Chrome zip + Firefox build → Mozilla signs it (unlisted) → GitHub Release
+# with the signed .xpi and the Chrome zip.
+# Repository secrets: AMO_JWT_ISSUER, AMO_JWT_SECRET (addons.mozilla.org → Manage API Keys).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Tag matches manifest version
+        run: |
+          v=$(node -p "require('./src/manifest.json').version")
+          if [ "v$v" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match manifest version $v"; exit 1
+          fi
+          echo "VERSION=$v" >> "$GITHUB_ENV"
+
+      - run: npm ci
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+      - run: npm test
+
+      - name: Lint Firefox build
+        run: npm run lint:firefox
+
+      - name: Build Chrome zip
+        run: node scripts/build.js chrome
+
+      - name: Sign Firefox add-on (unlisted)
+        run: node scripts/sign-firefox.js
+        env:
+          AMO_JWT_ISSUER: ${{ secrets.AMO_JWT_ISSUER }}
+          AMO_JWT_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+
+      - name: GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/anita-firefox-$VERSION.xpi" \
+            "dist/anita-chrome-$VERSION.zip" \
+            --title "Anita $VERSION" \
+            --notes "Firefox: open anita-firefox-$VERSION.xpi in Firefox and click Add (signed by Mozilla). Chrome: unzip anita-chrome-$VERSION.zip, then chrome://extensions → Developer mode → Load unpacked."

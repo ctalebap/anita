@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <title>Anita</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="../icons/48.png" width="24" height="24" alt="">Anita</div>
+    <div class="status" id="status" role="status"></div>
+    <button class="icon" id="refresh" title="Оновити зараз" aria-label="Оновити зараз">⟳</button>
+    <button class="icon" id="settings-btn" title="Налаштування" aria-label="Налаштування" aria-expanded="false">⚙</button>
+    <button class="icon" id="about-btn" title="Про Anita" aria-label="Про Anita" aria-expanded="false">ⓘ</button>
+  </header>
+  <form class="settings" id="settings" hidden>
+    <p class="login-title">Які тижні перевіряти</p>
+    <label>Тижнів назад <input id="weeks-back" type="number" min="1" max="12" step="1" required></label>
+    <label>Тижнів уперед <input id="weeks-ahead" type="number" min="0" max="4" step="1" required></label>
+    <p class="hint">Поточний тиждень перевіряється завжди. Що більше тижнів, то довше триває оновлення. Старі оцінки з доданих тижнів не зʼявляться як нові.</p>
+    <div class="row"><button type="submit" id="settings-save">Зберегти</button><button type="button" id="settings-cancel" class="link">Скасувати</button></div>
+    <div class="danger">
+      <p class="hint">Оцінки, завдання й вхід зберігаються лише в цьому браузері, без шифрування. Якщо компʼютером користується хтось інший, їх можна видалити. Anita почне заново, коли ви знову зайдете на app.nit.school або ввійдете тут.</p>
+      <button type="button" id="clear-data">Видалити всі дані Anita</button>
+    </div>
+  </form>
+  <section class="settings about" id="about" aria-labelledby="about-title" hidden>
+    <div class="about-head"><img src="../icons/48.png" width="48" height="48" alt="">
+      <div><p class="login-title" id="about-title">Anita <span id="version"></span></p>
+        <p class="hint">Показує зміни в щоденнику НІТ: оцінки та домашні завдання.</p></div></div>
+    <p class="hint">Незалежне розширення, не повʼязане з НІТ. Дані дитини лишаються у вашому браузері: Anita звертається лише до серверів НІТ.</p>
+    <p class="about-links"><a data-site="" target="_blank" rel="noopener">Сайт Anita</a><a data-site="#update" target="_blank" rel="noopener">Як оновити</a><a data-site="#privacy" target="_blank" rel="noopener">Приватність</a></p>
+    <div class="row"><button type="button" id="about-close">Закрити</button></div>
+  </section>
+  <nav class="filters" id="filters" aria-label="Фільтр">
+    <button data-filter="all" class="on">Усе</button>
+    <button data-filter="unread">Непрочитані <span data-count="unread"></span></button>
+    <button data-filter="mark">Оцінки</button>
+    <button data-filter="hw">Домашні</button>
+    <button data-filter="selected">Вибрані <span data-count="selected"></span></button>
+  </nav>
+  <div class="notice" id="access" hidden>
+    Anita не має доступу до сайтів NIT, тож не може оновити щоденник.
+    <button id="grant">Дозволити доступ</button>
+  </div>
+  <div class="info" id="site-mode" hidden>
+    Без пароля: Anita оновлюється, поки ви заходите на app.nit.school.
+    <button class="link-btn" id="show-login">Увійти, щоб оновлювалось завжди</button>
+  </div>
+  <div class="notice" id="notice" hidden></div>
+  <form class="login" id="login" hidden>
+    <p class="login-title">Вхід у NIT</p>
+    <p class="hint">Anita матиме власну сесію, як ще один пристрій, і оновлюватиметься навіть коли сайт закритий. Пароль іде лише на is.nit.school і не зберігається.</p>
+    <p class="hint">Без пароля: просто відкрийте <a href="https://app.nit.school" target="_blank" rel="noopener">app.nit.school</a>, і Anita оновиться, поки ви там.</p>
+    <label>Телефон або email<input id="username" name="username" autocomplete="username" required></label>
+    <label>Пароль<input id="password" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="login-error" id="login-error" role="alert"></div>
+    <button type="submit" id="login-btn">Увійти</button>
+  </form>
+  <main id="feed"></main>
+  <footer class="bottom">
+    <a id="open-diary" href="https://app.nit.school/children" target="_blank" rel="noopener">Відкрити щоденник</a>
+    <span class="spacer"></span>
+    <button id="clear-selection" hidden>Зняти вибір</button>
+    <button id="all-read">Усе прочитано</button>
+    <button id="logout" class="link" title="Вийти з NIT в Anita">Вийти</button>
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
